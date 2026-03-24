@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WizzAir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="#">WIZZair</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#information">Information</a></li>
+                <li><a href="#">Location</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="nav-search" action="#" method="GET">
+                    <input type="search" name="q" placeholder="Search flights..." aria-label="Search flights">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <a href="book-flight.html" class="btn btn-primary">Book a flight</a>
+            </div>
+
+            <button class="hamburger" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <section class="home">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-main">
+                <div class="hero-text">
+                    <span class="hero-badge">✈️ Dream. Explore. Fly.</span>
+                    <h1 class="hero-title">Your Next Adventure Awaits</h1>
+                    <p class="hero-description">Experience seamless travel with WIZZair. Affordable flights to 120+ destinations worldwide, backed by exceptional service and reliability.</p>
+                    <div class="hero-actions">
+                        <a href="book-flight.html" class="btn btn-primary">Start Booking</a>
+                        <a href="#information" class="btn btn-outline">Discover More</a>
+                    </div>
+                </div>
+                <div class="hero-search">
+                    <form class="search-form" id="flight-search-form">
+                        <div class="search-field">
+                            <label for="from-city">From</label>
+                            <input type="text" id="from-city" name="from" list="city-list" placeholder="Departure city or country" required>
+                        </div>
+                        <div class="search-field">
+                            <label for="to-city">To</label>
+                            <input type="text" id="to-city" name="to" list="city-list" placeholder="Arrival city or country" required>
+                        </div>
+                        <div class="search-field">
+                            <label for="depart-date">Depart</label>
+                            <input type="date" id="depart-date" name="depart" required>
+                        </div>
+                        <div class="search-field">
+                            <label for="passengers">Passengers</label>
+                            <input type="number" id="passengers" name="passengers" min="1" value="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Search Flights</button>
+                    </form>
+                    <datalist id="city-list">
+                        <option value="London"></option>
+                        <option value="Paris"></option>
+                        <option value="Rome"></option>
+                        <option value="Budapest"></option>
+                        <option value="Berlin"></option>
+                        <option value="Barcelona"></option>
+                        <option value="Amsterdam"></option>
+                        <option value="Warsaw"></option>
+                        <option value="Prague"></option>
+                        <option value="Lisbon"></option>
+                    </datalist>
+                    <div id="search-results" class="search-results" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-content">
+                        <span class="stat-number">120+</span>
+                        <span class="stat-label">Destinations</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-content">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">On-Time</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+
+    <div id="information" class="information">
+        <div class="content">
+            <h1>Information about WIZZair</h1>
+            <p class="info-subtitle">What we offer, where we serve, and why travelers choose us.</p>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <h2>Wide network</h2>
+                    <p>120+ destinations across Europe and global connections mean faster routing, fewer layovers, and more travel flexibility.</p>
+                </article>
+                <article class="info-card">
+                    <h2>Airport comfort</h2>
+                    <p>Modern amenity zones, express check-in, free Wi-Fi, family areas, and priority boarding for a worry-free journey.</p>
+                </article>
+                <article class="info-card">
+                    <h2>Trusted service</h2>
+                    <p>95% on-time performance and 24/7 support with real-time flight updates and clear change management.</p>
+                </article>
+            </div>
+
+            <div class="info-highlights">
+                <div class="highlight">
+                    <i class="fa-solid fa-plane-departure"></i>
+                    <h3>Easy booking</h3>
+                    <p>Fast search, seat selection, and secure payment in one step.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Customer support</h3>
+                    <p>Multilingual team ready to help with each phase of your travel.</p>
+                </div>
+                <div class="highlight">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h3>Sustainable flights</h3>
+                    <p>Eco options, emission reporting, and continuous fleet improvements.</p>
+                </div>
+            </div>
+
+            <div class="info-callout">
+                <h2>Experience the difference</h2>
+                <p>We make flying simple and reliable. Find your next trip and get live pricing now.</p>
+                <a href="#" class="btn btn-primary">Search flights</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="footer">
+        <div class="footer-main">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>WIZZair</h3>
+                    <p>Your trusted partner for affordable and reliable flights worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#information">Information</a></li>
+                        <li><a href="book-flight.html">Book Flight</a></li>
+                        <li><a href="#footer">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Check-in</a></li>
+                        <li><a href="#">Travel Guide</a></li>
+                        <li><a href="#">Baggage Info</a></li>
+                        <li><a href="#">Customer Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fa-solid fa-envelope"></i> florian.xhaferi22@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> 044-411-763</p>
+                    <p><i class="fa-solid fa-map-marker-alt"></i> 123 Aviation St, New York, NY</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for flight deals and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 WIZZair. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        const flightsData = [
+            { from: 'London', to: 'Paris', depart: '2026-04-01', price: 59 },
+            { from: 'Rome', to: 'Barcelona', depart: '2026-04-02', price: 69 },
+            { from: 'Budapest', to: 'Berlin', depart: '2026-04-03', price: 49 },
+            { from: 'Berlin', to: 'Amsterdam', depart: '2026-04-04', price: 79 },
+            { from: 'Warsaw', to: 'Prague', depart: '2026-04-05', price: 54 },
+            { from: 'Paris', to: 'Rome', depart: '2026-04-07', price: 62 },
+            { from: 'Lisbon', to: 'Budapest', depart: '2026-04-09', price: 89 }
+        ];
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+        }
+
+        function renderSearchResults(results, searchInfo) {
+            const container = document.getElementById('search-results');
+            if (!results.length) {
+                container.innerHTML = `<p class="result-empty">No direct flights found for ${searchInfo.from} → ${searchInfo.to} on ${searchInfo.depart}. Try another date or route.</p>`;
+                return;
+            }
+
+            const cards = results.map(flight => `
+                <article class="result-card">
+                    <div>
+                        <strong>${flight.from} → ${flight.to}</strong>
+                        <p>Depart: ${flight.depart}</p>
+                    </div>
+                    <div>
+                        <span>${formatCurrency(flight.price)}</span>
+                        <span class="result-tag">${flight.stops || 'Non-stop'}</span>
+                    </div>
+                </article>
+            `).join('');
+
+            container.innerHTML = `
+                <h3 class="results-title">${results.length} flights found</h3>
+                ${cards}
+            `;
+        }
+
+        document.getElementById('flight-search-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const from = document.getElementById('from-city').value.trim();
+            const to = document.getElementById('to-city').value.trim();
+            const depart = document.getElementById('depart-date').value;
+            const passengers = parseInt(document.getElementById('passengers').value, 10);
+
+            if (!from || !to || !depart || !passengers) {
+                document.getElementById('search-results').innerHTML = '<p class="result-empty">Please complete all search fields.</p>';
+                return;
+            }
+
+            const normalizedFrom = from.toLowerCase();
+            const normalizedTo = to.toLowerCase();
+
+            const filtered = flightsData.filter(item =>
+                item.from.toLowerCase() === normalizedFrom &&
+                item.to.toLowerCase() === normalizedTo &&
+                item.depart === depart
+            );
+
+            renderSearchResults(filtered, { from, to, depart, passengers });
+        });
+    </script>
+</body>
+</html>

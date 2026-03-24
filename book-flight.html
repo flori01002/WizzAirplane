@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Flight - WizzAir</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .booking-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            min-height: 80vh;
+        }
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .booking-header {
+            background: linear-gradient(135deg, #206cd1 0%, #4a8fff 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .booking-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .booking-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        .booking-form {
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a5db9;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #d8e7ff;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4a8fff;
+            box-shadow: 0 0 0 3px rgba(74, 143, 255, 0.1);
+        }
+        .passenger-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4a8fff 0%, #206cd1 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 143, 255, 0.3);
+        }
+        .flight-options {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #e0e7ff;
+        }
+        .flight-options h2 {
+            color: #1a5db9;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .option-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .option-card {
+            background: #f8faff;
+            border: 1px solid #d8e7ff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .option-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .option-card i {
+            font-size: 2rem;
+            color: #4a8fff;
+            margin-bottom: 10px;
+        }
+        .option-card h3 {
+            margin: 0 0 10px;
+            color: #1a5db9;
+        }
+        .option-card p {
+            margin: 0;
+            color: #455b7d;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .booking-form {
+                padding: 20px;
+            }
+            .booking-header {
+                padding: 20px;
+            }
+            .booking-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html">WIZZair</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#information">Information</a></li>
+                <li><a href="index.html#footer">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="nav-search" action="#" method="GET">
+                    <input type="search" name="q" placeholder="Search flights..." aria-label="Search flights">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <a href="book-flight.html" class="btn btn-primary">Book a flight</a>
+            </div>
+
+            <button class="hamburger" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="booking-header">
+                <h1>Book Your Flight</h1>
+                <p>Find and reserve the perfect flight for your journey</p>
+            </div>
+            <form class="booking-form" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="origin">From</label>
+                        <input type="text" id="origin" name="origin" placeholder="Departure city or airport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">To</label>
+                        <input type="text" id="destination" name="destination" placeholder="Arrival city or airport" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="departure-date">Departure Date</label>
+                        <input type="date" id="departure-date" name="departure-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-date">Return Date (Optional)</label>
+                        <input type="date" id="return-date" name="return-date">
+                    </div>
+                </div>
+                <div class="passenger-info">
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers" name="passengers">
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5+ Passengers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Class</label>
+                        <select id="class" name="class">
+                            <option value="economy">Economy</option>
+                            <option value="premium">Premium Economy</option>
+                            <option value="business">Business</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Search Flights</button>
+            </form>
+            <div class="flight-options">
+                <h2>Why Choose WIZZair?</h2>
+                <div class="option-cards">
+                    <div class="option-card">
+                        <i class="fa-solid fa-plane"></i>
+                        <h3>120+ Destinations</h3>
+                        <p>Wide network across Europe and beyond</p>
+                    </div>
+                    <div class="option-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>On-Time Performance</h3>
+                        <p>95% on-time arrivals you can rely on</p>
+                    </div>
+                    <div class="option-card">
+                        <i class="fa-solid fa-tags"></i>
+                        <h3>Low Fares</h3>
+                        <p>Affordable prices with no hidden fees</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer-main">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>WIZZair</h3>
+                    <p>Your trusted partner for affordable and reliable flights worldwide.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#information">Information</a></li>
+                        <li><a href="#">Book Flight</a></li>
+                        <li><a href="index.html#footer">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Check-in</a></li>
+                        <li><a href="#">Travel Guide</a></li>
+                        <li><a href="#">Baggage Info</a></li>
+                        <li><a href="#">Customer Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fa-solid fa-envelope"></i> florian.xhaferi22@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> 044-411-763</p>
+                    <p><i class="fa-solid fa-map-marker-alt"></i> 123 Aviation St, New York, NY</p>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for flight deals and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 WIZZair. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
